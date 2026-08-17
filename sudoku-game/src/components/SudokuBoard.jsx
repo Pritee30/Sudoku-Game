@@ -18,11 +18,28 @@ const SudokuBoard = () => {
   // };
 
   const handleCellChange = (rowIndex, colIndex, value) => {
+    if (value < 0 || value > 6) {
+      return;
+    }
     const newBoard = board.map((row) => [...row]);
     newBoard[rowIndex][colIndex] = value;
     setBoard(newBoard);
-    console.log(`Cell changed at row ${rowIndex}, column ${colIndex} to value ${value}`,);
+    console.log(
+      `Cell changed at row ${rowIndex} column ${colIndex} to value ${value}`,
+    );
   };
+
+  const isValidMove = (rowIndex, colIndex, value) => {
+    const row = board[rowIndex];
+    const duplicateInRow = row.some((cell, index) => {
+      return index !== colIndex && cell === value;
+    });
+
+    const duplicateInCol = board.some((row, index) => {
+      return index !== rowIndex && row[colIndex] === value;
+    }); 
+    return !duplicateInRow && !duplicateInCol;
+  }; 
 
   return (
     <div className="w-full max-w-md mx-auto">
@@ -35,8 +52,8 @@ const SudokuBoard = () => {
                 value={value}
                 rowIndex={rowIndex}
                 colIndex={colIndex}
-                handleCellClick={handleCellClick}
                 onCellChange={handleCellChange}
+                onValidMove={isValidMove}
               />
             ))}
           </div>
