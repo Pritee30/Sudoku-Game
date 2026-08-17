@@ -34,12 +34,35 @@ const SudokuBoard = () => {
     const duplicateInRow = row.some((cell, index) => {
       return index !== colIndex && cell === value;
     });
+    if(duplicateInRow){
+      return false; // if a duplicate is found in the row, return false
+    }
 
     const duplicateInCol = board.some((row, index) => {
       return index !== rowIndex && row[colIndex] === value;
     }); 
-    return !duplicateInRow && !duplicateInCol;
-  }; 
+    if(duplicateInCol){
+      return false; // if a duplicate is found in the column, return false
+    } 
+
+    const boxRow = Math.floor(rowIndex / 3); // calculating the box row index
+    const boxCol = Math.floor(colIndex / 3); // calculating the box column index
+
+    const startRow = boxRow * 3; // calculating the starting row index of the box
+    const startCol = boxCol * 3; // calculating the starting column index of the box
+
+    for (let row = startRow; row < startRow + 3; row++) {
+      for (let col = startCol; col < startCol + 3; col++) {
+        if (
+          (row !== rowIndex || col !== colIndex) &&
+          board[row][col] === value
+        ) { 
+          return false; // if a duplicate is found in the box, return false
+        }
+      }
+    }
+    return true; // if no duplicates are found anywhere, return true
+  };
 
   return (
     <div className="w-full max-w-md mx-auto">

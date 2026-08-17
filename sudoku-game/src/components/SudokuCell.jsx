@@ -10,21 +10,20 @@ const SudokuCell = ({
   const [isValid, setIsValid] = useState(false);
 
   const handleChange = (e) => {
-
-    const inputValue = e.target.value;  // checking the input value if it is empty or not
+    const inputValue = e.target.value; // checking the input value if it is empty or not
     if (inputValue === "") {
       onCellChange(rowIndex, colIndex, 0);
       return;
     }
-    const newValue = Number(inputValue);  // converting the input value to a number
+    const newValue = Number(inputValue); // converting the input value to a number
 
     const valid = onValidMove(rowIndex, colIndex, newValue); // checking if the move is valid or not
 
-    setIsValid(!valid);  // setting the isValid state to true if the move is invalid, false otherwise
+    setIsValid(!valid); // setting the isValid state to true if the move is invalid, false otherwise
 
-    onCellChange(rowIndex, colIndex, newValue);  // calling the onCellChange function to update the board state
+    onCellChange(rowIndex, colIndex, newValue); // calling the onCellChange function to update the board state
   };
-   
+
   return (
     <>
       <input
